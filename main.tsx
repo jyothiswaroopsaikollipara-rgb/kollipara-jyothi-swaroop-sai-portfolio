@@ -10,6 +10,7 @@ import Tour from './Tour'
 import Portrait from './Portrait'
 import '@fontsource-variable/inter/index.css'
 import './style.css'
+import {Analytics} from '@vercel/analytics/react'
 const Explorer=lazy(()=>import("./Explorer"))
 const sections=['Home','About','Skills','Experience','Projects','Achievements','Education','Certifications','Contact']
 function Links({q}){return <div className="row">{q[9]&&<a href={q[9]}>GitHub <ArrowUpRight/></a>}{q[10]&&<a href={q[10]}>Live demo <ArrowUpRight/></a>}</div>}
@@ -39,5 +40,5 @@ function App(){
  <section id="about"><div className="aboutPortrait"><Portrait/></div><small>01 / About me</small><h2>{p.name}</h2><b>Aspiring Software Development Engineer · Data Science Enthusiast · Problem Solver</b><p>I’m a fourth-year Computer Science and Data Science student at PVPSIT with a 9.2/10 CGPA. Java, algorithms and database systems underpin my full-stack work. At DTCC I applied them to trade reconciliation. My other projects explore machine learning, generative AI and everyday problems like finding a bus in Vijayawada.</p><div className="journey">{['PVPSIT','Java & DSA','DTCC','Projects','Team leadership','SDE career goal'].map((x,i)=><a key={x} href={'#'+['education','skills','experience','projects','achievements','contact'][i]}>{x}</a>)}</div></section>
  <section id="skills"><h2>Technical skills</h2><div className="cards">{Object.entries(skills).map(([k,v],i)=>{const Icon=[Terminal,Layers,Database,BrainCircuit,Cloud,CodeXml][i];return <article key={k}><Icon/><h3>{k}</h3><p>{v}</p></article>})}</div></section>
  <section id="experience"><h2>Experience</h2><article><small>{exp[1]}</small><h3>{exp[0]}</h3><p>{exp[2]}</p><aside>{exp[3]}</aside></article><h3>Virtual internships</h3>{virtual.map(x=><div className="line" key={x}>{x}</div>)}</section><Archive item={item} select={select}/><Recognition inspect={select}/><Rows title="Education" items={education}/><Rows title="Certifications" items={certificates}/>
- <section><h2>Coding profiles</h2><div className="profiles">{Object.entries(profiles).map(([x,url])=><a key={x} href={url}>{React.createElement(({GitHub:SiGithub,LeetCode:SiLeetcode,Codeforces:SiCodeforces,CodeChef:SiCodechef})[x])}{x}{x==="LeetCode"&&<span>300+ problems solved</span>}<small>Visit profile ↗</small></a>)}</div></section><Contact/><footer>{p.name}<a href="#home">Back to top ↑</a></footer></main></>}
+ <section><h2>Coding profiles</h2><div className="profiles">{Object.entries(profiles).map(([x,url])=><a key={x} href={url}>{React.createElement(({GitHub:SiGithub,LeetCode:SiLeetcode,Codeforces:SiCodeforces,CodeChef:SiCodechef})[x])}{x}{x==="LeetCode"&&<span>300+ problems solved</span>}<small>Visit profile ↗</small></a>)}</div></section><Contact/><footer>{p.name}<a href="#home">Back to top ↑</a></footer></main><Analytics/></>}
 createRoot(document.getElementById('root')).render(<App/>)
