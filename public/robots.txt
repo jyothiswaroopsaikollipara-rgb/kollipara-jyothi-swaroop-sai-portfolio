@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://swaroop-sai-engineering.ovalquail16.chatgpt.site/sitemap.xml

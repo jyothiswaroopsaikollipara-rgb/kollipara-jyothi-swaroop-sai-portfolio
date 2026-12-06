@@ -1,0 +1,30 @@
+{
+  "name": "swaroop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "test": "node --import tsx tests.ts && node pose-test.mjs",
+    "postbuild": "node seo.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "three": "^0.187.0",
+    "vite": "^6.4.6"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
