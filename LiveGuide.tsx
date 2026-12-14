@@ -28,13 +28,13 @@ function Figure({frame}:{frame:number}){
   }
  })
 
- return <group ref={group} scale={1.04}><primitive object={scene}/></group>
+ return <group ref={group} scale={1}><primitive object={scene}/></group>
 }
 
 export default function LiveGuide({frame}:{frame:number}){
  return <Canvas
   dpr={[1,1.6]}
-  camera={{position:[0,1.18,4.8],fov:22}}
+  camera={{position:[0,1.18,5.15],fov:23.6}}
   onCreated={({camera})=>camera.lookAt(0,1.03,0)}
  >
   <hemisphereLight color="#f4f2ea" intensity={1.35} groundColor="#a8a6c2"/>
