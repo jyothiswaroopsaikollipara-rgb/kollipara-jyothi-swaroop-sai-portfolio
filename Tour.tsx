@@ -38,6 +38,16 @@ export default function Tour({inspect,explorer=false}){
  return()=>clearTimeout(timer.current)},[])
  function go(next){if(busy)return;index(next);animate(next===-1?range(frame,1):[...range(frame,7),...range(8,20)])}
  function yes(){if(busy)return;wait(true);animate([...range(20,34),...range(33,20)],()=>{wait(false);inspect(q)})}
+ function gesture(action: 'welcome' | 'point' | 'present') {
+  if (busy) return
+
+  const frames =
+    action === 'welcome'
+      ? [...range(frame, 7), ...range(8, 1)]
+      : range(frame, action === 'point' ? 20 : 34)
+
+  animate(frames)
+}
  return <div className={'tour '+(explorer?'immersive':'')+(q?' presenting':'')}>
  <div className="script">
  {q?<><div className="tourNav"><button disabled={busy} aria-label="Previous project" onClick={()=>go((n+projects.length-1)%projects.length)}><ChevronLeft/></button><select aria-label="Choose a project" disabled={busy} value={n} onChange={e=>go(+e.target.value)}>{projects.map(([name],i)=><option value={i} key={name}>{String(i+1).padStart(2,'0')} · {name}</option>)}</select><button disabled={busy} aria-label="Next project in selector" onClick={()=>go((n+1)%projects.length)}><ChevronRight/></button></div>
