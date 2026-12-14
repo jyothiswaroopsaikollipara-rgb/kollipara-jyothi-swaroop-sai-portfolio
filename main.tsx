@@ -10,6 +10,8 @@ import Tour from './Tour'
 import Portrait from './Portrait'
 import '@fontsource-variable/inter/index.css'
 import './style.css'
+import './theme.css'
+
 const Explorer=lazy(()=>import("./Explorer"))
 const sections=['Home','About','Skills','Experience','Projects','Achievements','Education','Certifications','Contact']
 function Links({q}){return <div className="row">{q[9]&&<a href={q[9]}>GitHub <ArrowUpRight/></a>}{q[10]&&<a href={q[10]}>Live demo <ArrowUpRight/></a>}</div>}
