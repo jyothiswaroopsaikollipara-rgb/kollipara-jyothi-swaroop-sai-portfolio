@@ -64,6 +64,28 @@ export default function Tour({inspect,explorer=false}){
  <div className="stage"><div className="stageLight"/><div className="floor"/>
  <img hidden={visible} src={path(offset+frame)} fetchPriority="high" alt="Animated project guide in a black tuxedo" draggable={false}/>
  {live&&<div className="live"><Guard off={()=>{enable(false);ready(false)}}><Suspense fallback={null}><Live frame={offset+frame} ready={ready}/></Suspense></Guard></div>}
- <div className="stageButtons">{gpu&&<button onClick={()=>enable(!live)} aria-pressed={live}><Box/>{live?'Studio view':'Live 3D'}</button>}{!reduce&&<button aria-label="Replay gesture" disabled={busy} onClick={()=>animate(q?[...range(20,4),...range(5,20)]:[...range(1,8),...range(7,1)])}><Play/> Replay gesture</button>}</div></div>
+ <div className="stageButtons" role="group" aria-label="3D presenter controls">
+  {gpu && (
+    <button onClick={() => enable(!live)} aria-pressed={live}>
+      <Box /> {live ? 'Studio view' : 'Live 3D'}
+    </button>
+  )}
+
+  {!reduce && (
+    <button
+      aria-label="Replay gesture"
+      disabled={busy}
+      onClick={() =>
+        animate(q ? [...range(20, 4), ...range(5, 20)] : [...range(1, 8), ...range(7, 1)])
+      }
+    >
+      <Play /> Replay
+    </button>
+  )}
+
+  <button disabled={busy} onClick={() => gesture('welcome')}>Welcome</button>
+  <button disabled={busy} onClick={() => gesture('point')}>Point to project</button>
+  <button disabled={busy} onClick={() => gesture('present')}>Present details</button>
+</div>
  </div>
 }
