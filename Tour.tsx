@@ -1,11 +1,20 @@
-import React,{useState,useRef,useEffect} from 'react'
+import React,{useState,useRef,useEffect,Suspense,lazy} from 'react'
 import {ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,Download,Mail,Play,MapPin} from 'lucide-react'
 import {FaLinkedin,FaGithub} from 'react-icons/fa'
 import {person as p,github,projects} from './data'
 import {Evidence} from './Recognition'
 import './tour.css'
 
-const path=i=>'/guide/'+String(i).padStart(2,'0')+'.webp'
+const Live=lazy(()=>import('./LiveGuide'))
+class Guard extends React.Component<any>{
+ state={err:false}
+ static getDerivedStateFromError(){return {err:true}}
+ render(){
+  return this.state.err
+   ? <div className="modelFallback">3D presenter could not load.</div>
+   : this.props.children
+ }
+}
 const range=(a,b)=>Array.from({length:Math.abs(a-b)+1},(_,i)=>a+i*Math.sign(b-a))
 
 export default function Tour({inspect,explorer=false}){
@@ -38,16 +47,6 @@ export default function Tour({inspect,explorer=false}){
   }
   tick()
  }
-
- // Preload and play the same Studio animation in Recruiter and Explorer.
- useEffect(()=>{
-  if(reduce)return
-  for(let i=2;i<=34;i++){
-   const img=new Image()
-   img.fetchPriority='low'
-   img.src=path(offset+i)
-  }
- },[offset,reduce])
 
  useEffect(()=>{
   setPose('point')
@@ -99,10 +98,9 @@ export default function Tour({inspect,explorer=false}){
   })
  }
 
- function nextGesture(){
-  const order=['welcome','point','present'] as const
-  gesture(order[(order.indexOf(pose)+1)%order.length])
- }
+ const gestureOrder=['welcome','point','present'] as const
+ const nextPose=gestureOrder[(gestureOrder.indexOf(pose)+1)%gestureOrder.length]
+ function nextGesture(){gesture(nextPose)}
 
  return <div className={'tour '+(explorer?'immersive':'')+(q?' presenting':'')}>
   <div className="script">
@@ -152,13 +150,15 @@ export default function Tour({inspect,explorer=false}){
   <div className="stage">
    <div className="stageLight"/>
    <div className="floor"/>
-   <img src={path(offset+frame)} fetchPriority="high" alt="Animated project guide in a black tuxedo" draggable={false}/>
-   <div className="stageButtons" role="group" aria-label="Studio presenter controls">
-    {!reduce && <button aria-label="Replay gesture" disabled={busy} onClick={()=>animate(q?[...range(20,4),...range(5,20)]:[...range(1,8),...range(7,1)])}><Play/> Replay</button>}
-    <button disabled={busy} onClick={()=>gesture('welcome')}>Welcome</button>
-    <button disabled={busy} onClick={pointToWork}>{q?'Point to project':'Point to projects'}</button>
-    <button disabled={busy} onClick={presentDetails}>Present details</button>
-    <button disabled={busy} onClick={nextGesture}>Next gesture</button>
+   <div className="live">
+    <Guard>
+     <Suspense fallback={<div className="modelFallback">Loading 3D presenter…</div>}>
+      <Live frame={offset+frame} ready={()=>{}}/>
+     </Suspense>
+    </Guard>
+   </div>
+   <div className="stageButtons" role="group" aria-label="3D presenter controls">
+    <button disabled={busy} onClick={nextGesture}>Next gesture · {nextPose}</button>
    </div>
   </div>
  </div>
