@@ -8,3 +8,9 @@
 @media(max-width:760px){.tour,.tour.immersive{display:flex;flex-direction:column;min-height:auto;padding:15px 0 45px;gap:52px}.stage{order:-1;width:min(83%,37svh,355px)}.stageLight{inset:-5%}.script{width:100%}.script h1{font-size:9.5vw;margin:16px 0}.script h2{font-size:34px}.script p{font-size:15px;margin:10px 0}.tourNav{margin:0 0 15px}.tourNav select{flex:1;min-width:0}.tour .primary,.tour .secondary{padding:12px 11px;font-size:13px;gap:6px}.tour .actions{gap:9px;margin:20px 0}.projectPitch small{font-size:11px;line-height:1.6}.tourLinks{font-size:13px}.facts b{font-size:11px}.aboutPortrait{max-width:95%}.tour .meta{font-size:11px}.tour.presenting .actions{gap:14px}.tour .stageButtons button{font-size:11px}.tour .stageButtons{gap:5px}}
 .script p,.projectPitch p{color:#ded0c1}
 @media(max-width:760px){.stage{width:min(80%,31svh,315px)}.tour.presenting .stage{width:min(78%,29svh,300px)}.tourLinks{gap:12px}}
+.stageButtons{bottom:-48px;gap:8px}
+.stageButtons button{padding:7px 10px;white-space:nowrap}
+@media(max-width:760px){
+  .tour .stageButtons{bottom:-52px;gap:5px}
+  .tour .stage{margin-bottom:12px}
+}
