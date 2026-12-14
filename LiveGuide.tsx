@@ -34,7 +34,7 @@ function Figure({frame}:{frame:number}){
 export default function LiveGuide({frame}:{frame:number}){
  return <Canvas
   dpr={[1,1.6]}
-  camera={{position:[0,1.18,5.15],fov:23.6}}
+  camera={{position:[0,1.18,5.6],fov:23.6}}
   onCreated={({camera})=>camera.lookAt(0,1.03,0)}
  >
   <hemisphereLight color="#f4f2ea" intensity={1.35} groundColor="#a8a6c2"/>
