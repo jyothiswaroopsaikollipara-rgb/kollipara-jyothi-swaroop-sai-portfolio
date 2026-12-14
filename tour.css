@@ -14,3 +14,10 @@
   .tour .stageButtons{bottom:-52px;gap:5px}
   .tour .stage{margin-bottom:12px}
 }
+.modelFallback {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted, #c7c5d2);
+  font-size: 14px;
+}
