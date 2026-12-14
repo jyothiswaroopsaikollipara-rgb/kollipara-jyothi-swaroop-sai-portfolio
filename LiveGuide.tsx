@@ -15,5 +15,7 @@ function Figure({frame,ready}){
 }
 export default function LiveGuide(props){
  return <Canvas dpr={[1,1.6]} camera={{position:[0,1.12,5],fov:23.6}} onCreated={({camera})=>camera.lookAt(0,.95,0)}>
- <hemisphereLight intensity={1.3} groundColor="#c2a18d"/><directionalLight position={[-3,4,4]} intensity={2.3}/><directionalLight color="#ffbd85" position={[2,2,-2]} intensity={4}/><Figure {...props}/></Canvas>
-}
+ <hemisphereLight intensity={1.3} groundColor="#a8a6c2" />
+<directionalLight position={[-3, 4, 4]} intensity={2.3} />
+<directionalLight color="#d6ee72" position={[2, 2, -2]} intensity={3.5} />
+  }
